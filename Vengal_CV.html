@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> GADDAM VENGALA RAO | AI/ML Engineer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6C63FF;
+            --secondary: #4D44DB;
+            --dark: #1A1A2E;
+            --light: #F5F5F7;
+            --accent: #FF6584;
+            --text: #2D3748;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        
+        body {
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .cv-container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            background: white;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Futuristic Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 15s infinite linear;
+        }
+        
+        .profile-img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 4px solid white;
+            margin: 0 auto 1.5rem;
+            object-fit: cover;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .tagline {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            margin: 1rem 0;
+            font-weight: 600;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .contact-info a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .contact-info a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+        
+        /* Main Content Grid */
+        .main-content {
+            padding: 3rem;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                padding: 2rem;
+            }
+        }
+        
+        /* Left Sidebar - Skills & Education */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+        
+        .section {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .section-title {
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .section-title i {
+            font-size: 1.2rem;
+        }
+        
+        /* Education Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background: var(--primary);
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-bottom: 1.5rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -1.5rem;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 2px solid var(--primary);
+        }
+        
+        .timeline-year {
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 0.3rem;
+        }
+        
+        .timeline-degree {
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+        
+        .timeline-institution {
+            color: var(--text);
+            opacity: 0.8;
+            font-size: 0.95rem;
+        }
+        
+        .timeline-gpa {
+            display: inline-block;
+            background: rgba(108, 99, 255, 0.1);
+            color: var(--primary);
+            padding: 0.2rem 0.6rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+        
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+        
+        .skill-category {
+            margin-bottom: 1rem;
+        }
+        
+        .skill-category h4 {
+            font-size: 1rem;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .skill-category ul {
+            list-style: none;
+        }
+        
+        .skill-category li {
+            margin-bottom: 0.4rem;
+            position: relative;
+            padding-left: 1.2rem;
+            font-size: 0.95rem;
+        }
+        
+        .skill-category li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+        
+        /* Right Column - Experience & Projects */
+        .experience-item, .project-item {
+            margin-bottom: 2.5rem;
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .experience-item:hover, .project-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .item-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--secondary);
+        }
+        
+        .item-date {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            background: rgba(108, 99, 255, 0.1);
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+        }
+        
+        .item-subtitle {
+            font-style: italic;
+            margin-bottom: 0.8rem;
+            color: var(--text);
+            opacity: 0.8;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .item-subtitle i {
+            color: var(--accent);
+        }
+        
+        .item-description {
+            margin-top: 0.8rem;
+        }
+        
+        .item-description ul {
+            list-style: none;
+        }
+        
+        .item-description li {
+            margin-bottom: 0.6rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        
+        .item-description li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+        
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .tech-pill {
+            background: rgba(108, 99, 255, 0.1);
+            color: var(--primary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        /* Certifications */
+        .certifications {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+        
+        .cert-badge {
+            background: white;
+            border: 1px solid #e2e8f0;
+            padding: 0.8rem;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .cert-badge:hover {
+            border-color: var(--primary);
+            box-shadow: 0 5px 15px rgba(108, 99, 255, 0.1);
+        }
+        
+        .cert-badge i {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            background: var(--dark);
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: var(--accent);
+            transform: translateY(-5px);
+        }
+        
+        .quote {
+            font-style: italic;
+            opacity: 0.8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Animations */
+        @keyframes pulse {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Floating elements */
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        /* Print styles */
+        @media print {
+            body {
+                background: white;
+            }
+            
+            .cv-container {
+                box-shadow: none;
+                margin: 0;
+                border-radius: 0;
+            }
+            
+            .header {
+                padding: 1.5rem;
+            }
+            
+            .contact-info a {
+                background: transparent;
+                padding: 0.3rem;
+            }
+            
+            .section {
+                box-shadow: none;
+                padding: 1rem;
+            }
+            
+            .experience-item, .project-item {
+                box-shadow: none;
+                page-break-inside: avoid;
+            }
+            
+            .footer {
+                padding: 1rem;
+            }
+        }
+        
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transform: translateY(100px);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+        
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="cv-container">
+        <!-- Futuristic Header -->
+        <header class="header">
+            <img src="mypic.jpg" alt="Vengala Rao" class="profile-img floating">
+            <h1>GADDAM VENGALA RAO</h1>
+            <div class="tagline">AI/ML Engineer | Full-Stack Developer | Python Expert | Data Science</div>
+            <p>Building intelligent solutions that bridge data and human potential</p>
+            <div class="contact-info">
+                <a href="tel:+917013139597"><i class="fas fa-phone"></i> +91 7013139597</a>
+                <a href="mailto:gaddamrao333@gmail.com"><i class="fas fa-envelope"></i> gaddamrao333@gmail.com</a>
+                <a href="https://www.linkedin.com/in/vengala-rao-4087472a4/" target="_blank" id="linkedin-link"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                <a href="https://github.com/Vengalarao1" target="_blank" id="github-link"><i class="fab fa-github"></i> GitHub</a>
+            </div>
+        </header>
+        
+        <!-- Main Content Grid -->
+        <div class="main-content">
+            <!-- Left Sidebar -->
+            <aside class="sidebar">
+                <!-- Education -->
+                <section class="section">
+                    <h2 class="section-title"><i class="fas fa-graduation-cap"></i> Education</h2>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-year">2023 - 2025</div>
+                            <h3 class="timeline-degree">MCA (Master of Computer Applications)</h3>
+                            <p class="timeline-institution">Presidency University, Bengaluru</p>
+                            <span class="timeline-gpa">CGPA: 7.78</span>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">2016 - 2022</div>
+                            <h3 class="timeline-degree">B.Sc (Mathematics, Statistics, Computer Science)</h3>
+                            <p class="timeline-institution">Sri Chandra Reddy Degree College, Nellore</p>
+                            <span class="timeline-gpa">CGPA: 7.2</span>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Technical Skills -->
+                <section class="section">
+                    <h2 class="section-title"><i class="fas fa-code"></i> Technical Skills</h2>
+                    <div class="skills-grid">
+                        <div class="skill-category">
+                            <h4><i class="fas fa-laptop-code"></i> Programming</h4>
+                            <ul>
+                                <li>Python (AI/ML)</li>
+                                <li>HTML/CSS</li>
+                                <li>JavaScript</li>
+                            </ul>
+                        </div>
+                        <div class="skill-category">
+                            <h4><i class="fas fa-database"></i> Databases</h4>
+                            <ul>
+                                <li>MySQL</li>
+                                <li>MongoDB</li>
+                                <li>SQLite</li>
+                            </ul>
+                        </div>
+                        <div class="skill-category">
+                            <h4><i class="fas fa-network-wired"></i> Networking</h4>
+                            <ul>
+                                <li>TCP/IP</li>
+                                <li>IP Addressing</li>
+                                <li>REST APIs</li>
+                            </ul>
+                        </div>
+                        <div class="skill-category">
+                            <h4><i class="fas fa-server"></i> Backend</h4>
+                            <ul>
+                                <li>Flask (REST API)</li>
+                                <li>Django</li>
+                                <li>FastAPI</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Tools -->
+                <section class="section">
+                    <h2 class="section-title"><i class="fas fa-tools"></i> Tools & IDEs</h2>
+                    <div class="skills-grid">
+                        <div class="skill-category">
+                            <ul>
+                                <li>PyCharm</li>
+                                <li>VS Code</li>
+                                <li>Jupyter Notebook</li>
+                            </ul>
+                        </div>
+                        <div class="skill-category">
+                            <ul>
+                                <li>Git/GitHub</li>
+                                <li>Android Studio</li>
+                                <li>Arduino IDE</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Soft Skills -->
+                <section class="section">
+                    <h2 class="section-title"><i class="fas fa-brain"></i> Soft Skills</h2>
+                    <div class="skills-grid">
+                        <div class="skill-category">
+                            <ul>
+                                <li>Leadership</li>
+                                <li>Team Collaboration</li>
+                            </ul>
+                        </div>
+                        <div class="skill-category">
+                            <ul>
+                                <li>Problem Solving</li>
+                                <li>Adaptability</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+            </aside>
+            
+            <!-- Right Column -->
+            <main>
+                <!-- Profile Summary -->
+                <section class="section">
+                    <h2 class="section-title"><i class="fas fa-user"></i> Profile Summary</h2>
+                    <p>Aspiring Python Developer, Machine Learning Engineer, and Web Developer with a passion for building data-driven applications, intelligent AI solutions, and dynamic web platforms. Committed to continuous learning, technical growth, and impactful development.</p>
+                </section>
+                
+                <!-- Experience -->
+                <section>
+                    <h2 class="section-title"><i class="fas fa-briefcase"></i> Internship</h2>
+                    <div class="experience-item">
+                        <div class="item-header">
+                            <h3 class="item-title">Machine Learning Intern</h3>
+                            <span class="item-date">Feb-2025 - May-2025</span>
+                        </div>
+                        <p class="item-subtitle"><i class="fas fa-building"></i> Unified Mentor Pvt. Ltd</p>
+                        <div class="item-description">
+                            <ul>
+                                <li><strong>Climate Change Modeling:</strong> Developed predictive model using Random Forest Regressor to forecast CO₂ emissions using NASA datasets with MAE, MSE, and R² evaluation metrics.</li>
+                                <li><strong>ASL Recognition:</strong> Built CNN-based model to recognize American Sign Language hand signs with image preprocessing and achieved high accuracy using confusion matrix analysis.</li>
+                            </ul>
+                            <div class="tech-stack">
+                                <span class="tech-pill">Python</span>
+                                <span class="tech-pill">TensorFlow</span>
+                                <span class="tech-pill">Scikit-Learn</span>
+                                <span class="tech-pill">OpenCV</span>
+                                <span class="tech-pill">Keras</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Projects -->
+                <section>
+                    <h2 class="section-title"><i class="fas fa-project-diagram"></i> Projects</h2>
+                    <div class="project-item">
+                        <div class="item-header">
+                            <h3 class="item-title">Obstacle Avoiding Car using IoT</h3>
+                            <span class="item-date">Nov 2024 - Jan 2025</span>
+                        </div>
+                        <div class="item-description">
+                            <ul>
+                                <li>Developed an IoT system with Arduino Uno for real-time obstacle detection and avoidance using ultrasonic sensors.</li>
+                                <li>Implemented motor control algorithms for autonomous navigation and real-time monitoring.</li>
+                            </ul>
+                            <div class="tech-stack">
+                                <span class="tech-pill">Arduino</span>
+                                <span class="tech-pill">IoT</span>
+                                <span class="tech-pill">Embedded Systems</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="project-item">
+                        <div class="item-header">
+                            <h3 class="item-title">AI Chatbot using Gemini API</h3>
+                        </div>
+                        <div class="item-description">
+                            <ul>
+                                <li>Built ChatGPT-style web application with Django backend integrated with Google's Gemini API for dynamic responses.</li>
+                                <li>Designed RESTful endpoints, secure API key management, and optimized error handling.</li>
+                            </ul>
+                            <div class="tech-stack">
+                                <span class="tech-pill">Python</span>
+                                <span class="tech-pill">Django</span>
+                                <span class="tech-pill">Gemini API</span>
+                                <span class="tech-pill">JavaScript</span>
+                                <span class="tech-pill">REST API</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- New Project -->
+                    <div class="project-item">
+                        <div class="item-header">
+                            <h3 class="item-title">Predictive Maintenance System</h3>
+                            <span class="item-date">Jun 2024 - Aug 2024</span>
+                        </div>
+                        <div class="item-description">
+                            <ul>
+                                <li>Developed a machine learning model to predict equipment failures using sensor data analysis.</li>
+                                <li>Implemented a dashboard for real-time monitoring and alert generation for maintenance teams.</li>
+                            </ul>
+                            <div class="tech-stack">
+                                <span class="tech-pill">Python</span>
+                                <span class="tech-pill">Flask</span>
+                                <span class="tech-pill">React</span>
+                                <span class="tech-pill">TensorFlow</span>
+                                <span class="tech-pill">IoT Sensors</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Certifications -->
+                <section class="section">
+                    <h2 class="section-title"><i class="fas fa-certificate"></i> Certifications</h2>
+                    <div class="certifications">
+                        <div class="cert-badge" data-cert="ML">
+                            <i class="fas fa-robot"></i>
+                            <span>Machine Learning A-Z: AI, Python</span>
+                        </div>
+                        <div class="cert-badge" data-cert="Python">
+                            <i class="fab fa-python"></i>
+                            <span>Python Programming</span>
+                        </div>
+                        <div class="cert-badge" data-cert="Excel">
+                            <i class="fas fa-file-excel"></i>
+                            <span>Microsoft Excel</span>
+                        </div>
+                        <div class="cert-badge" data-cert="FullStack">
+                            <i class="fas fa-layer-group"></i>
+                            <span>Full Stack Development</span>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="footer">
+            <p class="quote">"Innovation is seeing what everybody has seen and thinking what nobody has thought."</p>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/vengala-rao-4087472a4/" target="_blank" id="footer-linkedin"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://github.com/Vengalarao1" target="_blank" id="footer-github"><i class="fab fa-github"></i></a>
+                <a href="mailto:gaddamrao333@gmail.com"><i class="fas fa-envelope"></i></a>
+                <a href="tel:+917013139597"><i class="fas fa-phone"></i></a>
+                <a href="#" id="download-pdf"><i class="fas fa-download"></i></a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">Redirecting to external site...</div>
+
+    <script>
+        // Add floating animation to certification badges
+        const certBadges = document.querySelectorAll('.cert-badge');
+        certBadges.forEach((badge, index) => {
+            badge.style.animationDelay = `${index * 0.2}s`;
+            badge.classList.add('floating');
+        });
+        
+        // Handle external link redirection with notification
+        const externalLinks = document.querySelectorAll('#linkedin-link, #github-link, #footer-linkedin, #footer-github');
+        const toast = document.getElementById('toast');
+        
+        externalLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                showToast(`Redirecting to ${link.textContent.trim()}...`);
+                
+                // Open the link after a short delay to show the toast
+                setTimeout(() => {
+                    window.open(link.href, '_blank');
+                }, 1500);
+            });
+        });
+        
+        // Show toast notification
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2000);
+        }
+        
+        // Handle PDF download
+        const downloadPdf = document.getElementById('download-pdf');
+        downloadPdf.addEventListener('click', (e) => {
+            e.preventDefault();
+            showToast("Generating PDF download...");
+            
+            // In a real implementation, this would download a PDF version
+            setTimeout(() => {
+                window.print();
+            }, 1000);
+        });
+        
+        // Add interaction to certification badges
+        certBadges.forEach(badge => {
+            badge.addEventListener('click', () => {
+                const certType = badge.getAttribute('data-cert');
+                showToast(`Viewing ${certType} certification details...`);
+            });
+        });
+        
+        // Improved image handling with fallback
+        const profileImg = document.querySelector('.profile-img');
+        profileImg.addEventListener('error', function() {
+            this.src = 'https://via.placeholder.com/140';
+            this.alt = 'Profile Image Placeholder';
+        });
+    </script>
+</body>
+</html>
